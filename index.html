@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 7 – Unit 1 – Lesson 2: Scale Drawings – Engineer Nadeim</title>
+<style>
+:root{--bg:#f0f4ff;--main:#e84118;--teal:#0097e6;--blue:#273c75;--purple:#8c7ae6;--yellow:#ffd32a;--green:#44bd32;--red:#e84118;--orange:#e67e22;--gold:#ffd32a;--text:#2d3436;--shadow:0 8px 32px rgba(232,65,24,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--teal);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--blue);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#e84118 0%,#273c75 60%,#8c7ae6 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(232,65,24,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.22rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:420px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.8rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.5rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:22px;font-weight:700;line-height:1.6;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:16px;}
+.name-input:focus{border-color:var(--main);}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--orange));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(232,65,24,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-top:-4px;margin-bottom:10px;}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.red{background:#fde8e4;border-left:5px solid var(--red);}
+.info-box.blue{background:#e8f0ff;border-left:5px solid var(--blue);}
+.info-box.teal{background:#e0f4ff;border-left:5px solid var(--teal);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.green{background:#e6f9e4;border-left:5px solid var(--green);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.teal .ib-title{color:var(--teal);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.green .ib-title{color:#1e7b17;}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#fde8e4;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.math-line{font-family:'Courier New',monospace;font-size:0.94rem;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:8px;padding:6px 11px;margin:4px 0;display:inline-block;}
+.formula-box{background:linear-gradient(135deg,#273c75,#0097e6);color:white;border-radius:14px;padding:14px 18px;text-align:center;margin:12px 0;}
+.formula-text{font-family:'Fredoka One',cursive;font-size:1.05rem;line-height:1.8;}
+.two-col{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;}
+.two-col .col{flex:1;min-width:140px;background:#e8f0ff;border-radius:12px;padding:11px 13px;border:2px solid var(--blue);}
+.col-title{font-family:'Fredoka One',cursive;font-size:0.88rem;color:var(--blue);margin-bottom:5px;}
+.col p{font-size:0.82rem;color:var(--text);line-height:1.6;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#fde8e4;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;}
+.btn-lesson.go-quiz{background:linear-gradient(135deg,var(--main),var(--orange));color:white;}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fde8e4;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0f4ff;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--purple);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fde8e4;color:var(--red);border:1px solid #f5aba0;}
+.source-tag.book{background:#e8f0ff;color:var(--blue);border:1px solid #a9c2ff;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.q-text{font-family:'Fredoka One',cursive;font-size:0.98rem;color:var(--text);margin-bottom:10px;line-height:1.6;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#fde8e4;border:3px solid #f5aba0;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.93rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#fbd0c9;border-color:var(--main);transform:translateY(-2px);}
+.option-btn.correct{background:#e6f9e4;border-color:var(--green);color:#1e7b17;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#fde8e4,#fff3e6);border:2px solid var(--main);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#7a1a00;font-weight:700;line-height:1.75;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:180px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#fde8e4;color:var(--main);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#e6f9e4;color:#1e7b17;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,151,230,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--main);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--orange));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(232,65,24,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#e6f9e4;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#1e7b17;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--main);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--main);}
+.report-suggestion{background:#fde8e4;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#7a1a00;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+<div class="header">
+  <div class="brand">⭐ ENGINEER NADEIM ⭐</div>
+  <div class="brand-phone">📞 01061782782</div>
+  <div class="header-title">🗺️ Lesson 2: Scale Drawings — رسومات المقياس</div>
+  <div class="header-sub">Grade 7 — Unit 1: Applications of Ratio and Proportion — First: Scale Drawings</div>
+</div>
+
+<!-- NAME -->
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🗺️</div>
+      <div class="name-title">Scale Drawings — مقياس الرسم</div>
+      <div class="name-sub">هنتعلم مقياس الرسم والخرائط والمسافات الحقيقية! 🚀<br>Enter your name to begin.</div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_sl()">📖 Start the Lesson!</button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON -->
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="lesson-top">
+      <div class="lesson-counter">📖 Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">⬅️ Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">30</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">💡 Hint</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 30</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strengths</span><span id="repStrengths">—</span></div>
+      <div class="report-row"><span>📌 Needs Practice</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Report</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _b=document.querySelector('.brand');
+    if(!_b||_b.textContent.trim()!=='⭐ ENGINEER NADEIM ⭐'){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1500);
+
+const _LS=[
+{t:"🗺️ What is Scale Drawing? — مفهوم مقياس الرسم",h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">📋 Concept — المفهوم</div>
+<p>Ahmed photographed his brother. The photo height = <strong>5 cm</strong>, real height = <strong>120 cm</strong>.</p>
+<p>So: <strong>5 cm in the picture</strong> represents <strong>120 cm in reality</strong></p>
+<p>Ratio: 5 : 120 = <strong>1 : 24</strong> (every 1 cm in the picture = 24 cm in reality)</p>
+<p class="ar">أحمد صوّر أخاه. الصورة = 5 سم والحقيقة = 120 سم → كل 1 سم في الصورة يمثل 24 سم في الواقع</p></div>
+<div class="formula-box">
+<div class="formula-text">Scale Drawing = Length in Drawing / Real Length<br>مقياس الرسم = الطول في الرسم / الطول الحقيقي</div>
+</div>
+<div class="info-box yellow"><div class="ib-title">⚠️ Important Units — وحدات مهمة</div>
+<ul>
+<li>1 km = 1,000 m = 100,000 cm</li>
+<li>1 m = 100 cm</li>
+<li>1 cm = 10 mm</li>
+</ul>
+<p style="margin-top:6px;font-weight:800;color:#7d5a00">⚠️ Always use SAME UNITS before dividing!</p>
+<p class="ar">⚠️ وحّد الوحدات دائماً قبل الحساب!</p></div>
+</div>`},
+
+{t:"🔍 Finding Scale Drawing — إيجاد مقياس الرسم",h:`
+<div class="slide-body">
+<div class="info-box teal"><div class="ib-title">📌 Note — ملاحظة مهمة</div>
+<div class="two-col">
+<div class="col"><div class="col-title">Scale > 1 (Magnification تكبير)</div><p>The drawing is BIGGER than real life</p><p>e.g. 100:1 , 350:1</p></div>
+<div class="col"><div class="col-title">Scale < 1 (Minimization تصغير)</div><p>The drawing is SMALLER than real life</p><p>e.g. 1:300 , 1:740</p></div>
+</div></div>
+<div class="ex-box"><div class="ex-title">📖 Example 1a — Map: 4 cm represents 80 km</div>
+<div class="ex-step">Scale = drawing length / real length</div>
+<div class="ex-step">= 4 cm / 80 km = 4 / 8,000,000 cm</div>
+<div class="ex-step"><span class="math-line">= 1 : 2,000,000 ← minimization (< 1)</span></div>
+<div class="ex-step" style="color:#636e72;font-size:0.83rem">Every 1 cm on map = 20 km in reality</div></div>
+<div class="ex-box"><div class="ex-title">📖 Example 1b — Insect: 7.5 cm picture, 0.5 mm real</div>
+<div class="ex-step">Convert: 7.5 cm = 75 mm</div>
+<div class="ex-step">Scale = 75 mm / 0.5 mm = 150 / 1</div>
+<div class="ex-step"><span class="math-line">= 150 : 1 ← magnification (> 1)</span></div>
+<div class="ex-step" style="color:#636e72;font-size:0.83rem">Every 150 cm in drawing = 1 mm in reality</div></div>
+</div>`},
+
+{t:"📏 Finding Real Length — إيجاد الطول الحقيقي",h:`
+<div class="slide-body">
+<div class="formula-box">
+<div class="formula-text">Real Length = Drawing Length × (Real / Drawing from scale)<br>الطول الحقيقي = الطول في الرسم × (من مقياس الرسم)</div>
+</div>
+<div class="ex-box"><div class="ex-title">📖 Example 2 — Scale 1:500,000, map distance = 3 cm</div>
+<div class="ex-step">Scale = 1/500,000 = 3 cm / Real distance</div>
+<div class="ex-step">Real distance = 3 × 500,000 = 1,500,000 cm</div>
+<div class="ex-step"><span class="math-line">÷ 100,000 → = 15 km</span></div></div>
+<div class="info-box green"><div class="ib-title">💡 Quick Conversion — تحويل سريع</div>
+<ul>
+<li>cm → km: divide by <strong>100,000</strong></li>
+<li>km → cm: multiply by <strong>100,000</strong></li>
+<li>mm → cm: divide by <strong>10</strong></li>
+<li>cm → mm: multiply by <strong>10</strong></li>
+</ul></div>
+<div class="ex-box"><div class="ex-title">📖 Try Yourself 2 — Scale 1:4,000,000, map = 2.5 cm</div>
+<div class="ex-step">Real = 2.5 × 4,000,000 = 10,000,000 cm</div>
+<div class="ex-step"><span class="math-line">÷ 100,000 = 100 km</span></div></div>
+</div>`},
+
+{t:"✏️ Finding Drawing Length — إيجاد طول الرسم",h:`
+<div class="slide-body">
+<div class="formula-box">
+<div class="formula-text">Drawing Length = Real Length × (Drawing / Real from scale)<br>طول الرسم = الطول الحقيقي × (من مقياس الرسم)</div>
+</div>
+<div class="ex-box"><div class="ex-title">📖 Example 3 — Scale 1:400,000, real distance = 24 km</div>
+<div class="ex-step">Convert: 24 km = 24 × 100,000 = 2,400,000 cm</div>
+<div class="ex-step">Drawing length = 2,400,000 × (1/400,000)</div>
+<div class="ex-step"><span class="math-line">= 2,400,000 / 400,000 = 6 cm</span></div></div>
+<div class="ex-box"><div class="ex-title">📖 Try Yourself 3 — Scale 1:650,000, real = 26 km</div>
+<div class="ex-step">26 km = 26 × 100,000 = 2,600,000 cm</div>
+<div class="ex-step"><span class="math-line">Drawing = 2,600,000 / 650,000 = 4 cm</span></div></div>
+<div class="info-box orange"><div class="ib-title">📌 Map Scale Bar — شريط المقياس</div>
+<p>A map scale bar like <strong>0 — 20 — 40 — 60 — 80 — 100 km</strong> means every 1 cm on the map = 20 km in reality.</p>
+<p class="ar">شريط المقياس: كل 1 سم على الخريطة = 20 كم في الواقع</p></div>
+</div>`},
+
+{t:"📐 Area from Scale Drawing — المساحة من مقياس الرسم",h:`
+<div class="slide-body">
+<div class="ex-box"><div class="ex-title">📖 Example 5 — Room Model: side = 4 cm, scale 1 cm = 1½ m</div>
+<div class="ex-step">Real side = 4 × 1½ = 4 × 1.5 = <strong>6 m</strong></div>
+<div class="ex-step">Area = 6 × 6 = <strong>36 m²</strong></div></div>
+<div class="ex-box"><div class="ex-title">📖 Try Yourself 5 — Football pitch: 24 cm × 16 cm, scale 1 cm = 4 m</div>
+<div class="ex-step">Real length = 24 × 4 = 96 m</div>
+<div class="ex-step">Real width = 16 × 4 = 64 m</div>
+<div class="ex-step"><span class="math-line">Area = 96 × 64 = 6,144 m²</span></div></div>
+<div class="info-box purple"><div class="ib-title">⭐ Key Formula for Area</div>
+<p>When scale = 1:n, the real area = drawing area × n²</p>
+<p>OR: Find real length & width first, then multiply.</p>
+<p class="ar">لإيجاد المساحة الحقيقية: أوجد الأبعاد الحقيقية أولاً ثم احسب المساحة</p></div>
+</div>`},
+
+{t:"🌟 Ready for the Quiz!",h:`
+<div class="slide-body">
+<p>Great work! You've mastered Scale Drawings! 🎉</p>
+<p class="ar">ممتاز! أتقنت مقياس الرسم! 🎉</p>
+<div class="info-box green"><div class="ib-title">✅ What you've learned</div>
+<ul>
+<li>✅ Concept of Scale Drawing — مفهوم مقياس الرسم</li>
+<li>✅ Finding Scale (drawing/real) — حساب مقياس الرسم</li>
+<li>✅ Magnification vs Minimization — تكبير / تصغير</li>
+<li>✅ Finding Real Length — إيجاد الطول الحقيقي</li>
+<li>✅ Finding Drawing Length — إيجاد طول الرسم</li>
+<li>✅ Map Scale Bar — شريط مقياس الخريطة</li>
+<li>✅ Area from scale models — المساحة من النموذج</li>
+</ul></div>
+<div class="info-box yellow"><div class="ib-title">📝 Quiz: 30 Questions</div>
+<p>From book examples, exercise, & governorate exam questions 2025! ✅</p>
+<p class="ar">من أمثلة الكتاب والتمرين وامتحانات المحافظات 2025!</p></div>
+</div>`}
+];
+
+// =================== QUIZ QUESTIONS ===================
+const _Q=Object.freeze([
+// --- CONCEPT ---
+Object.freeze({src:'book',tag:'Concept',sec:'Scale Drawing Concept',
+q:"Scale Drawing = ________",
+qa:"مقياس الرسم = ________",
+o:["A. Real length / Drawing length","B. Drawing length / Real length","C. Drawing length × Real length","D. Real length + Drawing length"],c:1,
+s:["Scale Drawing = Length in Drawing / Real Length","Always: drawing on top, real on bottom","Answer: B ✅"],
+sa:"مقياس الرسم = الطول في الرسم / الطول الحقيقي ✅"}),
+
+Object.freeze({src:'book',tag:'Concept',sec:'Scale Drawing Concept',
+q:"If scale drawing > 1, this represents a ________.",
+qa:"إذا كان مقياس الرسم > 1 فهذا يمثل ________",
+o:["A. minimization","B. real size","C. magnification","D. proportion"],c:2,
+s:["Scale > 1 → drawing is BIGGER than reality → magnification (تكبير)","Scale < 1 → drawing is SMALLER → minimization (تصغير)","Answer: C ✅"],
+sa:"مقياس > 1 → تكبير ✅"}),
+
+Object.freeze({src:'book',tag:'Concept',sec:'Scale Drawing Concept',
+q:"Which of the following represents a MINIMIZATION scale?",
+qa:"أي من التالية يمثل مقياس تصغير؟",
+o:["A. 100 : 1","B. 350 : 1","C. 1 : 7,000","D. 500 : 1"],c:2,
+s:["Minimization: scale < 1 (denominator > numerator)","1:7,000 means drawing is much smaller than reality → minimization","Answer: C ✅"],
+sa:"1:7,000 → مقياس تصغير (مقياس < 1) ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q1',sec:'Scale Drawing Concept',
+q:"Which of the following represents a MINIMIZATION?\n(Multiple Choice Q1)",
+qa:"أي من التالية يمثل تصغيراً؟",
+o:["A. 70 : 1","B. 1 : 7,000","C. 500 : 1","D. 7,000 : 1"],c:1,
+s:["Minimization → scale < 1 → written as 1:n where n > 1","1:7,000 is minimization ✅","All others (70:1, 500:1, 7000:1) are magnification","Answer: B ✅"],
+sa:"1:7,000 → تصغير لأن مقياس الرسم < 1 ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q2 (Ihnasia Beni Suef 25)',sec:'Scale Drawing Concept',
+q:"Which represents a MAGNIFICATION?\n(Ihnasia – Beni Suef 25)",
+qa:"أي من التالية يمثل تكبيراً؟",
+o:["A. 1 : 20","B. 1 : 50,000","C. 1 : 10","D. 50 : 1"],c:3,
+s:["Magnification → scale > 1","50:1 means drawing is 50 times bigger than reality","Answer: D ✅"],
+sa:"50:1 → مقياس > 1 → تكبير ✅"}),
+
+// --- FINDING SCALE ---
+Object.freeze({src:'book',tag:'Example 1',sec:'Finding Scale',
+q:"Two cities are 80 km apart. On the map the distance is 4 cm.\nWhat is the scale drawing?",
+qa:"مسافة بين مدينتين = 80 كم. على الخريطة = 4 سم. ما مقياس الرسم؟",
+o:["A. 1 : 200,000","B. 1 : 2,000,000","C. 1 : 20,000,000","D. 1 : 20,000"],c:1,
+s:["80 km = 80 × 100,000 = 8,000,000 cm","Scale = 4 / 8,000,000 = 1 / 2,000,000","Answer: B — 1:2,000,000 ✅"],
+sa:"80كم = 8,000,000 سم → المقياس = 4/8,000,000 = 1:2,000,000 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Finding Scale',
+q:"An insect's real length is 0.5 mm.\nIts length in the picture is 7.5 cm.\nWhat is the scale drawing?",
+qa:"طول حشرة الحقيقي = 0.5 مم. طولها في الصورة = 7.5 سم. ما مقياس الرسم؟",
+o:["A. 15 : 1","B. 75 : 1","C. 150 : 1","D. 1,500 : 1"],c:2,
+s:["Convert 7.5 cm to mm: 7.5 × 10 = 75 mm","Scale = 75 / 0.5 = 150","Answer: C — 150:1 (magnification) ✅"],
+sa:"7.5 سم = 75 مم → المقياس = 75/0.5 = 150:1 (تكبير) ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q3 (Farascour Damietta 25)',sec:'Finding Scale',
+q:"Drawing length = 2 cm, real length = 6 m.\nWhat is the scale?\n(Farascour – Damietta 25)",
+qa:"طول الرسم = 2 سم، الطول الحقيقي = 6 م. ما مقياس الرسم؟",
+o:["A. 1 : 3","B. 1 : 30","C. 1 : 300","D. 1 : 3,000"],c:2,
+s:["6 m = 600 cm","Scale = 2 / 600 = 1/300","Answer: C — 1:300 ✅"],
+sa:"6م = 600 سم → المقياس = 2/600 = 1:300 ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q4',sec:'Finding Scale',
+q:"An insect is 0.3 mm long. After magnification it is 4.5 cm.\nWhat is the magnification ratio?",
+qa:"طول حشرة = 0.3 مم. بعد التكبير = 4.5 سم. ما نسبة التكبير؟",
+o:["A. 1 : 15","B. 15 : 1","C. 1 : 150","D. 150 : 1"],c:3,
+s:["4.5 cm = 45 mm","Scale = 45 / 0.3 = 150","150:1 → magnification","Answer: D — 150:1 ✅"],
+sa:"4.5 سم = 45 مم → 45/0.3 = 150:1 (تكبير) ✅"}),
+
+Object.freeze({src:'book',tag:'Exercise Q2',sec:'Finding Scale',
+q:"Cairo to Damietta = 200 km. On map = 5 cm.\nFind the map's scale drawing.",
+qa:"القاهرة إلى دمياط = 200 كم. على الخريطة = 5 سم. ما مقياس الرسم؟",
+o:["A. 1 : 400,000","B. 1 : 4,000,000","C. 1 : 40,000,000","D. 1 : 40,000"],c:1,
+s:["200 km = 200 × 100,000 = 20,000,000 cm","Scale = 5 / 20,000,000 = 1/4,000,000","Answer: B — 1:4,000,000 ✅"],
+sa:"200كم = 20,000,000 سم → 5/20,000,000 = 1:4,000,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q3 (Beni Mazar El-Menia 25)',sec:'Finding Scale',
+q:"Insect real length = 0.4 mm, magnified length = 6 cm.\nFind magnification ratio.\n(Beni Mazar – El-Menia 25)",
+qa:"طول حشرة الحقيقي = 0.4 مم، بعد التكبير = 6 سم. ما نسبة التكبير؟",
+o:["A. 15 : 1","B. 150 : 1","C. 1,500 : 1","D. 15,000 : 1"],c:1,
+s:["6 cm = 60 mm","Scale = 60 / 0.4 = 150","Answer: B — 150:1 ✅"],
+sa:"6 سم = 60 مم → 60/0.4 = 150:1 ✅"}),
+
+// --- FINDING REAL LENGTH ---
+Object.freeze({src:'book',tag:'Example 2',sec:'Finding Real Length',
+q:"Scale 1:500,000. Map distance = 3 cm.\nFind real distance in km.",
+qa:"مقياس = 1:500,000. المسافة على الخريطة = 3 سم. أوجد المسافة الحقيقية بالكم",
+o:["A. 10 km","B. 15 km","C. 20 km","D. 25 km"],c:1,
+s:["Real = 3 × 500,000 = 1,500,000 cm","÷ 100,000 = 15 km","Answer: B ✅"],
+sa:"3 × 500,000 = 1,500,000 سم ÷ 100,000 = 15 كم ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q5 (Dar El-Salam Cairo 25)',sec:'Finding Real Length',
+q:"Scale 1:1,000. Drawing length = 2.5 cm.\nReal length in meters?\n(Dar El-Salam – Cairo 25)",
+qa:"مقياس = 1:1,000. طول الرسم = 2.5 سم. الطول الحقيقي بالمتر؟",
+o:["A. 0.25 m","B. 25 m","C. 2.5 m","D. 250 m"],c:1,
+s:["Real = 2.5 × 1,000 = 2,500 cm","÷ 100 = 25 m","Answer: B ✅"],
+sa:"2.5 × 1,000 = 2,500 سم ÷ 100 = 25 م ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q7 (El-Badrashin Giza 25)',sec:'Finding Real Length',
+q:"Scale 1:300,000. Map distance = 14 cm.\nReal distance in km?\n(El-Badrashin – Giza 25)",
+qa:"مقياس = 1:300,000. المسافة على الخريطة = 14 سم. الحقيقية بالكم؟",
+o:["A. 21 km","B. 42 km","C. 28 km","D. 14 km"],c:1,
+s:["Real = 14 × 300,000 = 4,200,000 cm","÷ 100,000 = 42 km","Answer: B ✅"],
+sa:"14 × 300,000 = 4,200,000 سم ÷ 100,000 = 42 كم ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q7',sec:'Finding Real Length',
+q:"Suez Canal drawn at scale 1:1,100,000. Map length = 15 cm.\nReal length in km?",
+qa:"قناة السويس مرسومة بمقياس 1:1,100,000. الطول على الخريطة = 15 سم. الطول الحقيقي بالكم؟",
+o:["A. 155 km","B. 165 km","C. 170 km","D. 185 km"],c:1,
+s:["Real = 15 × 1,100,000 = 16,500,000 cm","÷ 100,000 = 165 km","Answer: B ✅"],
+sa:"15 × 1,100,000 = 16,500,000 سم ÷ 100,000 = 165 كم ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q8 (West Shoubra Kalyoubia 25)',sec:'Finding Real Length',
+q:"Map scale bar: 0—30—60—90—120 km.\nMap distance = 3 cm. Real distance?\n(West Shoubra El-Khima – El-Kalyoubia 25)",
+qa:"شريط مقياس الخريطة: 0-30-60-90-120 كم. المسافة على الخريطة = 3 سم. الحقيقية؟",
+o:["A. 30 km","B. 1,200,000 cm","C. 90 km","D. 90,000 km"],c:2,
+s:["Scale bar: 0-30-60-90-120 → each 1 cm = 30 km","Real = 3 × 30 = 90 km","Answer: C ✅"],
+sa:"شريط المقياس: كل 1 سم = 30 كم → 3 × 30 = 90 كم ✅"}),
+
+Object.freeze({src:'exam',tag:'Multiple Choice Q10',sec:'Finding Real Length',
+q:"Airplane model scale 1:1,000. Model length = 7.6 cm.\nReal length of airplane?\n(El-Maadi – Cairo 25)",
+qa:"نموذج طائرة بمقياس 1:1,000. طول النموذج = 7.6 سم. الطول الحقيقي للطائرة؟",
+o:["A. 760 m","B. 76 m","C. 7.6 m","D. 76 cm"],c:1,
+s:["Real = 7.6 × 1,000 = 7,600 cm","÷ 100 = 76 m","Answer: B ✅"],
+sa:"7.6 × 1,000 = 7,600 سم ÷ 100 = 76 م ✅"}),
+
+// --- FINDING DRAWING LENGTH ---
+Object.freeze({src:'book',tag:'Example 3',sec:'Finding Drawing Length',
+q:"Real distance = 24 km. Scale 1:400,000.\nDistance on map in cm?",
+qa:"المسافة الحقيقية = 24 كم. مقياس = 1:400,000. المسافة على الخريطة بالسم؟",
+o:["A. 4 cm","B. 6 cm","C. 8 cm","D. 10 cm"],c:1,
+s:["24 km = 24 × 100,000 = 2,400,000 cm","Drawing = 2,400,000 / 400,000 = 6 cm","Answer: B ✅"],
+sa:"24 كم = 2,400,000 سم ÷ 400,000 = 6 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q4 (El-Manzla El-Dakahlia 25)',sec:'Finding Drawing Length',
+q:"Cairo Tower height = 187 m. Model scale = 1:200.\nHeight of model in cm?\n(El-Manzla – El-Dakahlia 25)",
+qa:"برج القاهرة = 187 م. مقياس النموذج = 1:200. ارتفاع النموذج بالسم؟",
+o:["A. 83.5 cm","B. 93.5 cm","C. 87.5 cm","D. 97.5 cm"],c:1,
+s:["187 m = 18,700 cm","Drawing = 18,700 / 200 = 93.5 cm","Answer: B ✅"],
+sa:"187 م = 18,700 سم ÷ 200 = 93.5 سم ✅"}),
+
+Object.freeze({src:'book',tag:'Exercise Q5',sec:'Finding Drawing Length',
+q:"Scale 1:4. Ahmed's real height = 160 cm.\nHis height in the picture?",
+qa:"مقياس = 1:4. الطول الحقيقي لأحمد = 160 سم. طوله في الصورة؟",
+o:["A. 20 cm","B. 30 cm","C. 40 cm","D. 50 cm"],c:2,
+s:["Drawing = 160 / 4 = 40 cm","Answer: C ✅"],
+sa:"160 ÷ 4 = 40 سم ✅"}),
+
+Object.freeze({src:'book',tag:'Exercise Q6',sec:'Finding Drawing Length',
+q:"Tree height = 8 m. Scale 1:100.\nHeight of tree in drawing?",
+qa:"ارتفاع شجرة = 8 م. مقياس = 1:100. الارتفاع في الرسم؟",
+o:["A. 4 cm","B. 6 cm","C. 8 cm","D. 10 cm"],c:2,
+s:["8 m = 800 cm","Drawing = 800 / 100 = 8 cm","Answer: C ✅"],
+sa:"8 م = 800 سم ÷ 100 = 8 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q16 Toys',sec:'Finding Drawing Length',
+q:"Tyrannosaurus Rex height = 12 m. Scale 1:50.\nHeight of dinosaur model?",
+qa:"ارتفاع ديناصور = 12 م. مقياس = 1:50. ارتفاع النموذج؟",
+o:["A. 18 cm","B. 20 cm","C. 24 cm","D. 30 cm"],c:2,
+s:["12 m = 1,200 cm","Drawing = 1,200 / 50 = 24 cm","Answer: C ✅"],
+sa:"12 م = 1,200 سم ÷ 50 = 24 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q9 (El-Gomrok Alex 25)',sec:'Finding Drawing Length',
+q:"Enlargement ratio = 30:1. Real insect length = 2.5 cm.\nLength in picture?\n(El-Gomrok – Alex 25)",
+qa:"نسبة التكبير = 30:1. الطول الحقيقي للحشرة = 2.5 سم. طولها في الصورة؟",
+o:["A. 50 cm","B. 65 cm","C. 75 cm","D. 85 cm"],c:2,
+s:["Scale 30:1 → drawing is 30 times the real","Drawing = 2.5 × 30 = 75 cm","Answer: C ✅"],
+sa:"2.5 × 30 = 75 سم ✅"}),
+
+// --- AREA FROM SCALE ---
+Object.freeze({src:'book',tag:'Example 5',sec:'Area from Scale',
+q:"Room model: side = 4 cm. Scale: 1 cm = 1½ m.\nReal area of the room?",
+qa:"نموذج غرفة: الضلع = 4 سم. كل سم = 1½ م. المساحة الحقيقية؟",
+o:["A. 24 m²","B. 30 m²","C. 36 m²","D. 48 m²"],c:2,
+s:["Real side = 4 × 1.5 = 6 m","Area = 6 × 6 = 36 m²","Answer: C ✅"],
+sa:"الضلع الحقيقي = 4 × 1.5 = 6 م → المساحة = 6×6 = 36 م² ✅"}),
+
+Object.freeze({src:'book',tag:'Exercise Q17 Geometry',sec:'Area from Scale',
+q:"Room model: dimensions 3 cm × 2.5 cm.\nScale: 1 cm = 1.2 m in reality.\nReal area?",
+qa:"نموذج غرفة: 3 سم × 2.5 سم. كل 1 سم = 1.2 م. المساحة الحقيقية؟",
+o:["A. 8.64 m²","B. 9 m²","C. 10.8 m²","D. 12 m²"],c:2,
+s:["Real length = 3 × 1.2 = 3.6 m","Real width = 2.5 × 1.2 = 3 m","Area = 3.6 × 3 = 10.8 m²","Answer: C ✅"],
+sa:"3×1.2=3.6 م × 2.5×1.2=3 م → 3.6×3 = 10.8 م² ✅"}),
+
+// --- MIXED / EXAM ---
+Object.freeze({src:'exam',tag:'Exercise Q13',sec:'Finding Drawing Length',
+q:"Square plot: real perimeter = 240 m. Scale 1:200.\nSide length in model (in cm)?",
+qa:"قطعة أرض مربعة: المحيط الحقيقي = 240 م. مقياس = 1:200. طول الضلع في النموذج؟",
+o:["A. 20 cm","B. 30 cm","C. 40 cm","D. 50 cm"],c:1,
+s:["Real side = 240/4 = 60 m = 6,000 cm","Model side = 6,000 / 200 = 30 cm","Answer: B ✅"],
+sa:"المحيط=240م → الضلع=60م=6,000سم ÷200 = 30 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q15',sec:'Finding Drawing Length',
+q:"Mobile phone poster: 1 cm in poster = 4 cm in reality.\nReal phone length = 16 cm.\nPoster length?",
+qa:"ملصق موبايل: 1 سم في الملصق = 4 سم في الواقع. الطول الحقيقي = 16 سم. طوله في الملصق؟",
+o:["A. 2 cm","B. 4 cm","C. 6 cm","D. 8 cm"],c:1,
+s:["Scale 1:4 (minimization)","Poster = 16 / 4 = 4 cm","Answer: B ✅"],
+sa:"16 ÷ 4 = 4 سم في الملصق ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q8 Maps',sec:'Finding Drawing Length',
+q:"Scale 1:4,000,000. Real distance = 350 km.\nDistance on map in cm?",
+qa:"مقياس = 1:4,000,000. المسافة الحقيقية = 350 كم. المسافة على الخريطة بالسم؟",
+o:["A. 6.25 cm","B. 7.5 cm","C. 8.75 cm","D. 10 cm"],c:2,
+s:["350 km = 35,000,000 cm","Drawing = 35,000,000 / 4,000,000 = 8.75 cm","Answer: C ✅"],
+sa:"350 كم = 35,000,000 سم ÷ 4,000,000 = 8.75 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q10',sec:'Finding Real Length',
+q:"Map distance = 10 cm, scale = 1:X, real distance = 120 km.\nMap distance of 6 cm on same map = ? km",
+qa:"خريطة: 10 سم تمثل 120 كم. ما المسافة الحقيقية لـ 6 سم على نفس الخريطة؟",
+o:["A. 60 km","B. 72 km","C. 84 km","D. 96 km"],c:1,
+s:["First: 10 cm = 120 km → 1 cm = 12 km","Then: 6 cm = 6 × 12 = 72 km","Answer: B ✅"],
+sa:"1 سم = 12 كم → 6 × 12 = 72 كم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q9 Supervision Souhag 25',sec:'Finding Drawing Length',
+q:"1 cm on map = 8 km in reality.\nReal distance = 32 km.\nMap distance in cm?\n(Supervision – Souhag 25)",
+qa:"1 سم على الخريطة = 8 كم. المسافة الحقيقية = 32 كم. المسافة على الخريطة؟",
+o:["A. 3 cm","B. 4 cm","C. 5 cm","D. 8 cm"],c:1,
+s:["32 km ÷ 8 km/cm = 4 cm","Answer: B ✅"],
+sa:"32 ÷ 8 = 4 سم ✅"}),
+
+Object.freeze({src:'exam',tag:'Exercise Q11 (Kafr El-Dawar El-Beheiru 25)',sec:'Finding Real Length',
+q:"Map scale bar: 0—5—10—15—20—25 km.\nMap distance = 5 cm. Real distance?\n(Kafr El-Dawar – El-Beheiru 25)",
+qa:"شريط مقياس: 0-5-10-15-20-25 كم. المسافة على الخريطة = 5 سم. الحقيقية؟",
+o:["A. 10 km","B. 15 km","C. 20 km","D. 25 km"],c:3,
+s:["Scale bar: 0-5-10-15-20-25 → each 1 cm = 5 km","Real = 5 × 5 = 25 km","Answer: D ✅"],
+sa:"شريط المقياس: كل 1 سم = 5 كم → 5 × 5 = 25 كم ✅"})
+]);
+
+// =================== STATE ===================
+let _n='',_li=0,_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_lsw=[],_ra2=[],_sCtx=null,_dr=false;
+const _so=[],_si={},_pal=['#e84118','#273c75','#0097e6','#8c7ae6','#e67e22','#44bd32','#fd79a8','#ffd32a'];
+_Q.forEach(q=>{if(!_so.includes(q.sec))_so.push(q.sec);});
+_so.forEach((s,i)=>{_si[s]=i;});
+function _bs(i){const c=_pal[i%_pal.length];return `background:${c}1a;color:${c};`;}
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+function _sl(){const v=document.getElementById('studentName').value.trim();if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}_n=v;_li=0;document.getElementById('lessonTotal').textContent=_LS.length;_ss('lessonScreen');_rl();}
+function _rl(){const s=_LS[_li];document.getElementById('lessonNum').textContent=_li+1;document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;document.getElementById('btnLessonBack').disabled=_li===0;const f=document.getElementById('btnLessonFwd');if(_li===_LS.length-1){f.textContent='🚀 Start the Quiz!';f.className='btn-lesson go-quiz';}else{f.textContent='Next ➡️';f.className='btn-lesson fwd';}window.scrollTo(0,0);}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}else _smq();}
+function _smq(){_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_qq.length;document.getElementById('scoreLabel').textContent='OUT OF '+_qq.length;_lq();}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=180;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+function _lq(){const q=_qq[_cq];document.getElementById('qTotal').textContent=_qq.length;document.getElementById('qNum').textContent=_cq+1;document.getElementById('qNumLabel').textContent='Q'+(_cq+1);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';document.getElementById('qText').textContent=q.q;document.getElementById('qAr').textContent=q.qa||'';let bd=`<div class="topic-badge" style="${_bs(_si[q.sec]??0)}">${q.sec}</div>`;if(q.src==='exam')bd+=`<span class="source-tag exam">📍 Exam — ${q.tag}</span>`;else bd+=`<span class="source-tag book">📘 Book — ${q.tag}</span>`;document.getElementById('badgeRow').innerHTML=bd;document.getElementById('stepsBox').style.display='none';document.getElementById('feedbackBox').style.display='none';document.getElementById('feedbackBox').className='feedback-box';document.getElementById('btnNext').style.display='none';_rsp();const g=document.getElementById('optionsGrid');g.innerHTML='';q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});_lt();}
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">💡 Hint (Step by Step):</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+function _sa(i){const q=_qq[_cq];const el=_stm();const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);const ok=i===q.c;bs[i].classList.add(ok?'correct':'wrong');if(!ok)bs[q.c].classList.add('correct');const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,sec:q.sec,qo:q};let bm='';if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥 ${_st} streak! +20 bonus!`;_psk();}else _pc();}else{_st=0;_pw();}if(_mode==='r')_ra2.push(rec);else _ua.push(rec);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;const fb=document.getElementById('feedbackBox');fb.className='feedback-box '+(ok?'correct':'wrong');fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct answer: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;fb.style.display='block';document.getElementById('btnNext').style.display='block';}
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+function _sres(){_ss('resultScreen');const tot=_qq.length,wr=tot-_sc,pct=_sc/tot;const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;document.getElementById('scoreNum').textContent=_sc;document.getElementById('scoreLabel').textContent='OUT OF '+tot;document.getElementById('statCorrect').textContent=_sc;document.getElementById('statWrong').textContent=wr;document.getElementById('statAvgTime').textContent=avg+'s';document.getElementById('resultName').textContent='👤 '+_n;let em='🏆',ti='Outstanding!',gm='Perfect! 🎉';if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect! 🌟';}else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great effort! 💪';}else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع مقياس الرسم وحاول تاني! 🔄';}else{em='💡';ti="Don't Give Up!";gm='راجع الشرح وحاول تاني! 🌈';}document.getElementById('resultEmoji').textContent=em;document.getElementById('resultTitle').textContent=ti;document.getElementById('gradeMsg').textContent=gm;const st=Math.round(pct*5);document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span style="animation:pop .4s ease ${i*0.1}s both;display:inline-block">${i<st?'⭐':'☆'}</span>`).join('');const bg=[];if(pct>=1)bg.push('🏆 Scale Drawing Master');if(_ms>=5)bg.push('🔥 Streak Hero');if(avg<=10&&pct>=0.7)bg.push('⚡ Speed Star');if(bg.length===0)bg.push('🌟 Quiz Completed');document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');const bySec={};_ua.forEach(a=>{if(!bySec[a.sec])bySec[a.sec]={c:0,t:0};bySec[a.sec].t++;if(a.ok)bySec[a.sec].c++;});const str=[],wk=[];Object.keys(bySec).forEach(sec=>{const s=bySec[sec];if(s.c===s.t)str.push(sec);else wk.push({sec,acc:s.c/s.t});});wk.sort((a,b)=>a.acc-b.acc);document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';const spd=avg<=8?'⚡ Fast':avg<=15?'👍 Good':'🐢 Steady';document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';document.getElementById('repStrengths').textContent=str.length?str.join(', '):'—';document.getElementById('repWeak').textContent=wk.length?wk.map(w=>w.sec).join(', '):'None! 🎉';document.getElementById('repSuggestion').textContent=wk.length===0?'👉 Excellent! Scale Drawing Master! 🎉':`👉 Review "${wk[0].sec}" and try again!`;const wa=_ua.filter(a=>!a.ok);if(wa.length>0){document.getElementById('correctionsCard').style.display='block';document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q.split('\n')[0]}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');document.getElementById('btnRetryWrong').classList.remove('disabled');document.getElementById('btnRetryWrong').textContent=`🔁 Retry ${wa.length} Wrong Question${wa.length>1?'s':''}`;}else{document.getElementById('correctionsCard').style.display='none';document.getElementById('btnRetryWrong').classList.add('disabled');document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';}const msg=encodeURIComponent(`🗺️ Grade 7 — Unit 1 Lesson 2: Scale Drawings\n👤 Student: ${_n}\n🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n⏱️ Avg: ${avg}s\n🏅 Badges: ${bg.join(', ')}\n`+(wk.length?`📌 Needs practice: ${wk.map(w=>w.sec).join(', ')}\n`:'')+(wa.length>0?`\n📝 Wrong Qs:\n`+wa.map(a=>`• ${a.q.split('\n')[0].substring(0,40)} → ✅ ${a.co}`).join('\n'):`\n🌟 All correct!`));document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;}
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=wq.length;_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_lsw.length;_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`You fixed all ${fx}! Perfect! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){_smq();}
+window._sl=_sl;window._lb=_lb;window._lf=_lf;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&['u','s','i','j','p'].includes(e.key.toLowerCase())))e.preventDefault();});
+})();
+</script>
+</body>
+</html>
